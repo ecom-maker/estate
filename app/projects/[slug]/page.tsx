@@ -367,6 +367,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         title={project.title}
         brochureUrl={brochure}
         masterplanUrl={masterplanImage}
+        floorplansAnchor={project.floorplans.length ? "units" : null}
         mapQuery={
           project.latitude != null && project.longitude != null
             ? `${project.latitude},${project.longitude}`

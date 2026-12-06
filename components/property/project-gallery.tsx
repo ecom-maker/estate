@@ -25,6 +25,7 @@ export function ProjectGallery({
   coords,
   brochureUrl,
   masterplanUrl,
+  floorplansAnchor,
 }: {
   images: Img[];
   title: string;
@@ -32,6 +33,10 @@ export function ProjectGallery({
   coords?: { lat: number; lng: number } | null;
   brochureUrl?: string | null;
   masterplanUrl?: string | null;
+  /** Element id to scroll to when "Floor plans" is clicked (e.g. "units" on
+   *  the project page, "floor-plan" on the unit page). Omit/null to hide the
+   *  button — shown only when the property actually has floor plans on file. */
+  floorplansAnchor?: string | null;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   // Downloading the brochure requires a signed-in visitor (same gate as search).
@@ -135,19 +140,21 @@ export function ProjectGallery({
                 <Download className="h-3.5 w-3.5" /> Download brochure
               </span>
             ) : null}
-            <span
-              role="link"
-              tabIndex={-1}
-              onClick={(e) => {
-                e.stopPropagation();
-                document
-                  .getElementById("units")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-primary shadow-sm"
-            >
-              <LayoutGrid className="h-3.5 w-3.5" /> Floor plans
-            </span>
+            {floorplansAnchor ? (
+              <span
+                role="link"
+                tabIndex={-1}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  document
+                    .getElementById(floorplansAnchor)
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-primary shadow-sm"
+              >
+                <LayoutGrid className="h-3.5 w-3.5" /> Floor plans
+              </span>
+            ) : null}
             {plans.length ? (
               <span
                 role="link"

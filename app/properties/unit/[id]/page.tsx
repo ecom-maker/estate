@@ -394,6 +394,7 @@ export default async function UnitDetailPage({
             images={p.images}
             title={p.title}
             masterplanUrl={masterplanImageOf(p)}
+            floorplansAnchor={floorplan ? "floor-plan" : null}
             mapQuery={
               p.latitude != null && p.longitude != null
                 ? `${p.latitude},${p.longitude}`
@@ -469,7 +470,7 @@ export default async function UnitDetailPage({
         {/* Same as the project page. */}
         <PaymentPlanSection project={p} />
         {floorplan ? (
-          <section className="mt-10">
+          <section id="floor-plan" className="mt-10 scroll-mt-24">
             <h2 className="font-serif text-2xl text-primary">Floor plan</h2>
             {floorplan.isPdf ? (
               <div className="mt-4 overflow-hidden rounded-sm border border-border bg-card">
